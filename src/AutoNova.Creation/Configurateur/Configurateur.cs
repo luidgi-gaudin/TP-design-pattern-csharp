@@ -71,9 +71,21 @@ public class FicheTexteBuilder : IConfigurateur<string>
 // Partie B.2 : le directeur
 public class Packs
 {
-    public TResultat Famille<TResultat>(IConfigurateur<TResultat> configurateur, Modele modele) =>
-        throw new NotImplementedException();
+    public TResultat Famille<TResultat>(IConfigurateur<TResultat> configurateur, Modele modele)
+    {
+        configurateur.PourModele(modele);
+        configurateur.EnCouleur("gris");
+        configurateur.AvecOption(Catalogue.Gps);
+        configurateur.AvecOption(Catalogue.Attelage);
+        return configurateur.Resultat();
+    }
 
-    public TResultat Urbain<TResultat>(IConfigurateur<TResultat> configurateur, Modele modele) =>
-        throw new NotImplementedException();
+    public TResultat Urbain<TResultat>(IConfigurateur<TResultat> configurateur, Modele modele)
+    {
+        configurateur.PourModele(modele);
+        configurateur.EnCouleur("blanc");
+        configurateur.AvecOption(Catalogue.Gps);
+        configurateur.AvecOption(Catalogue.TopCase);
+        return configurateur.Resultat();
+    }
 }
