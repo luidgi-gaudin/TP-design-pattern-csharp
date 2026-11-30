@@ -1,0 +1,40 @@
+using AutoNova.Creation.Parametres;
+
+namespace AutoNova.Creation.Financement;
+
+public record Proposition(string Client, string Financement, int DureeMois, decimal Mensualite, decimal CoutTotal);
+
+// Partie A.1 : le créateur
+public abstract class Conseiller
+{
+    /// <summary>Calcul commun à tous les conseillers : non virtuel, il ne peut pas être redéfini.</summary>
+    public Proposition Proposer(string client, decimal montantTtc)
+    {
+        var financement = CreerFinancement();
+        return new Proposition(client, financement.Nom, financement.DureeMois,
+                               financement.Mensualite(montantTtc), financement.CoutTotal(montantTtc));
+    }
+
+    /// <summary>La méthode de fabrique : chaque conseiller concret choisit le financement à créer.</summary>
+    protected abstract IFinancement CreerFinancement();
+}
+
+// Partie A.2 : les créateurs concrets
+public class ConseillerParticulier : Conseiller
+{
+    protected override IFinancement CreerFinancement() => new PaiementComptant();
+}
+
+public class ConseillerSociete(IParametresVente parametres) : Conseiller
+{
+    const int DureeCreditMois = 48;
+
+    protected override IFinancement CreerFinancement() =>
+        new CreditClassique(parametres.TauxCreditSociete, DureeCreditMois);
+}
+
+// Partie A.3
+public class ConseillerLoa : Conseiller
+{
+    protected override IFinancement CreerFinancement() => new LocationAvecOptionAchat();
+}
