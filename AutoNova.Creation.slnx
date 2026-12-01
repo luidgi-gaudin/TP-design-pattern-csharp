@@ -1,5 +1,6 @@
 <Solution>
     <Folder Name="/src/">
+        <File Path=".gitignore"/>
         <Project Path="src/AutoNova.Creation/AutoNova.Creation.csproj"/>
     </Folder>
     <Folder Name="/tests/">

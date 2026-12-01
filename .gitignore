@@ -1,0 +1,5 @@
+src/AutoNova.Creation/bin
+src/AutoNova.Creation/obj
+tests/AutoNova.Creation.Tests/bin
+tests/AutoNova.Creation.Tests/obj
+.idea

@@ -72,18 +72,34 @@ classDiagram
 
 ## Partie B · Builder
 
-4.
+4. Le directeur `Packs` ne connaît que l'interface `IConfigurateur<TResultat>` ; chaque builder concret produit sa
+   propre représentation.
 
-| Participant     | Classe(s) |
-|-----------------|-----------|
-| Builder         |           |
-| ConcreteBuilder |           |
-| Director        |           |
-| Product         |           |
+| Participant     | Classe(s)                                                                                                           |
+|-----------------|---------------------------------------------------------------------------------------------------------------------|
+| Builder         | `IConfigurateur<TResultat>` (déclare les étapes `PourModele`, `EnCouleur`, `AvecOption`, `Resultat`)                |
+| ConcreteBuilder | `ConfigurationBuilder`, `FicheTexteBuilder`                                                                         |
+| Director        | `Packs` (méthodes `Famille` et `Urbain`)                                                                            |
+| Product         | `Configuration` (produit par `ConfigurationBuilder`) et `string` (la fiche texte, produite par `FicheTexteBuilder`) |
 
-5.
+5. **Rien.** `Packs` n'a pas été modifié. Ses méthodes sont génériques en `TResultat` et reçoivent le builder en
+   paramètre sous la forme d'un `IConfigurateur<TResultat>` : le directeur ne crée jamais de builder et ne connaît ni
+   la classe concrète ni le type du produit. Il ne fait qu'enchaîner les étapes. Avec un `FicheTexteBuilder`, le
+   compilateur déduit `TResultat = string` et la même recette produit une fiche texte. C'est l'intention du pattern
+   Builder : séparer le **processus de construction** (le directeur) de la **représentation** produite (le builder).
+   On ajoute une représentation sans modifier le directeur (principe ouvert/fermé), parce qu'il dépend d'une
+   abstraction et non d'une classe concrète (inversion des dépendances).
 
-6.
+6. C'est le **`ConfigurationBuilder`** qui refuse, dans `Resultat()` : l'option `Attelage` est réservée aux véhicules
+   de type `Automobile` (`ReserveeA`), or la Zip est un `Scooter` ; il lève donc une `InvalidOperationException` dont
+   le message contient « Attelage ».
+   Ce n'est pas au directeur de le faire, car son rôle se limite à la **recette** (quelles étapes, dans quel ordre). La
+   règle de compatibilité porte sur la validité du **produit** et appartient donc à celui qui le construit :
+   - si `Packs` vérifiait, il faudrait dupliquer la règle dans chaque directeur, et un client qui utilise le builder
+     directement, sans directeur, pourrait quand même produire une configuration invalide ;
+   - la validité dépend de la représentation : une `Configuration` chiffrée doit être cohérente, alors que
+     `FicheTexteBuilder` se contente de décrire les étapes reçues. Le directeur, qui ignore quel builder il pilote,
+     ne peut pas savoir quelle règle appliquer.
 
 ## Partie C · Singleton
 
