@@ -5,6 +5,7 @@
             x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1d87dcdf_002Dae95_002D46d6_002Daa4c_002D0c8d5524e833/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="B1_Le_prix_additionne_modele_et_options_puis_applique_la_TVA" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;TestAncestor&gt;
     &lt;TestId&gt;xUnit::45F48870-259E-ECAB-7830-D69687852DF5::net10.0::AutoNova.Creation.Tests.PartieB_Builder&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::45F48870-259E-ECAB-7830-D69687852DF5::net10.0::AutoNova.Creation.Tests.PartieC_Singleton.C1_Personne_ne_peut_creer_ni_deriver_ParametresVenteGlobaux&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
     <s:String
