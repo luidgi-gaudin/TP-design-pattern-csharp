@@ -6,9 +6,10 @@
   &lt;TestAncestor&gt;
     &lt;TestId&gt;xUnit::45F48870-259E-ECAB-7830-D69687852DF5::net10.0::AutoNova.Creation.Tests.PartieB_Builder&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::45F48870-259E-ECAB-7830-D69687852DF5::net10.0::AutoNova.Creation.Tests.PartieC_Singleton.C1_Personne_ne_peut_creer_ni_deriver_ParametresVenteGlobaux&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::45F48870-259E-ECAB-7830-D69687852DF5::net10.0::AutoNova.Creation.Tests.PartieC_Singleton.C1_Huit_threads_simultanes_obtiennent_la_meme_instance_creee_une_seule_fois&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
-    <s:String
-            x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  <s:String
+          x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;Solution /&gt;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

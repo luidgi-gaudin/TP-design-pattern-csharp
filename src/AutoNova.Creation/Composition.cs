@@ -1,3 +1,6 @@
+using AutoNova.Creation.Configurateur;
+using AutoNova.Creation.Financement;
+using AutoNova.Creation.Parametres;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace AutoNova.Creation;
@@ -6,7 +9,13 @@ namespace AutoNova.Creation;
 public static class Composition
 {
     // Partie C.2
-    public static IServiceCollection AjouterAutoNova(this IServiceCollection services) =>
+    public static IServiceCollection AjouterAutoNova(this IServiceCollection services)
+    {
         // TODO : enregistrer IParametresVente, ConfigurationBuilder, Packs et ConseillerSociete
-        services;
+        services.AddSingleton<IParametresVente, ParametresVente>();
+        services.AddSingleton<Packs>();
+        services.AddTransient<ConfigurationBuilder>();
+        services.AddTransient<ConseillerSociete>();
+        return services;
+    }
 }
